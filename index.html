@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #0a0818, #1a1435, #2d1b4e);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0818, #2d1b4e, #1a1435);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .start-screen.hidden {
+            animation: fadeOut 1s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .start-button {
+            padding: 25px 50px;
+            font-size: 1.5em;
+            background: linear-gradient(135deg, #ff4d4d, #ff1744);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 10px 40px rgba(255, 77, 77, 0.6);
+            animation: pulse 2s ease-in-out infinite;
+            font-family: 'Georgia', serif;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 40px rgba(255, 77, 77, 0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 50px rgba(255, 77, 77, 0.9); }
+        }
+
+        .start-button:active {
+            transform: scale(0.95);
+        }
+
+        .start-text {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #ffb3b3;
+            text-shadow: 0 0 20px rgba(255, 77, 77, 0.5);
+        }
+
+        .start-subtext {
+            font-size: 0.9em;
+            margin-bottom: 30px;
+            color: #b3b3ff;
+            font-style: italic;
+            opacity: 0.7;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .floating-heart, .floating-clown {
+            position: fixed;
+            font-size: 2em;
+            animation: floatUp 6s linear;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            z-index: 2;
+            background: rgba(15, 10, 30, 0.9);
+            padding: 40px 30px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 77, 77, 0.4);
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 50px rgba(255, 77, 77, 0.4),
+                        0 0 100px rgba(138, 43, 226, 0.3),
+                        inset 0 0 30px rgba(255, 77, 77, 0.1);
+            animation: fadeIn 1.5s ease-out, float 3s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        .container.visible {
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .heart-decoration {
+            font-size: 4em;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 77, 77, 0.8));
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .heart-decoration:hover {
+            transform: scale(1.1);
+        }
+
+        .heart-decoration:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #ff4d4d, #ff8080, #ffb3b3, #ff4d4d);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(255, 77, 77, 0.5);
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .message {
+            font-size: 1.3em;
+            line-height: 2;
+            margin-bottom: 30px;
+            color: #f0e6ff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .interactive-zone {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 77, 77, 0.1);
+            border-radius: 15px;
+            border: 2px dashed rgba(255, 77, 77, 0.4);
+        }
+
+        .interactive-text {
+            font-size: 1em;
+            color: #ffb3b3;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .big-heart-button {
+            font-size: 5em;
+            cursor: pointer;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            transition: transform 0.1s;
+            user-select: none;
+        }
+
+        .big-heart-button:active {
+            transform: scale(0.85);
+        }
+
+        .snowflake {
+            color: #fff;
+            font-size: 1.5em;
+            position: fixed;
+            top: -10%;
+            z-index: 1;
+            user-select: none;
+            animation: fall linear infinite;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+            filter: blur(0.5px);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .click-counter {
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #b3b3ff;
+            opacity: 0.8;
+        }
+
+        .screamer {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 1em;
+            z-index: 10000;
+            animation: screamerAppear 0.3s ease-out forwards;
+            text-shadow: 0 0 50px rgba(255, 0, 0, 1);
+            pointer-events: none;
+        }
+
+        @keyframes screamerAppear {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes screamerShake {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            10% { transform: translate(-48%, -52%) rotate(-5deg) scale(1.05); }
+            20% { transform: translate(-52%, -48%) rotate(5deg) scale(0.95); }
+            30% { transform: translate(-50%, -52%) rotate(-5deg) scale(1.05); }
+            40% { transform: translate(-52%, -50%) rotate(5deg) scale(0.95); }
+            50% { transform: translate(-48%, -48%) rotate(-5deg) scale(1.05); }
+            60% { transform: translate(-52%, -52%) rotate(5deg) scale(0.95); }
+            70% { transform: translate(-50%, -48%) rotate(-5deg) scale(1.05); }
+            80% { transform: translate(-48%, -50%) rotate(5deg) scale(0.95); }
+            90% { transform: translate(-52%, -48%) rotate(-5deg) scale(1.05); }
+        }
+
+        .screamer.shaking {
+            animation: screamerShake 0.1s infinite;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2em; }
+            .message { font-size: 1.15em; }
+            .heart-decoration { font-size: 3em; }
+            .start-text { font-size: 1.5em; }
+            .start-button { padding: 20px 40px; font-size: 1.3em; }
+            .big-heart-button { font-size: 4em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="start-screen" id="startScreen">
+        <div class="start-text">💕 Toca para abrir tu regalo 💕</div>
+        <div class="start-subtext">(Ya parece la estafa de puntos de Temu)</div>
+        <button class="start-button" onclick="iniciarExperiencia()">
+            🎁 Abrir Regalo
+        </button>
+    </div>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="container" id="mainContainer">
+        <div class="heart-decoration" onclick="crearExplosionCorazones(event)">💖</div>
+        <h1>¡Feliz Navidad!</h1>
+        <div class="message">
+            Te quiero muchísimo 💕<br>
+            Me gustas mucho y eres mi persona favoritaaa<br>
+            Quiero estar contigo para darte muchos besitos 😘<br>
+            Eres increíble y me haces muy feliz ✨
+        </div>
+
+        <div class="interactive-zone">
+            <div class="interactive-text">👇 Toca el corazón y mira qué pasa 👇</div>
+            <div class="big-heart-button" onclick="crearExplosionCorazones(event)">❤️</div>
+            <div class="click-counter">Toques: <span id="clickCount">0</span> 🤡</div>
+        </div>
+    </div>
+
+    <audio id="musica" preload="auto" loop>
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById("musica");
+        const startScreen = document.getElementById("startScreen");
+        const mainContainer = document.getElementById("mainContainer");
+        const clickCountSpan = document.getElementById("clickCount");
+        
+        let clickCount = 0;
+
+        audio.volume = 0.5;
+
+        function iniciarExperiencia() {
+            startScreen.classList.add('hidden');
+            
+            setTimeout(() => {
+                mainContainer.classList.add('visible');
+            }, 500);
+
+            setTimeout(() => {
+                audio.play().catch(error => {
+                    console.log("Reproducción automática bloqueada");
+                });
+                iniciarEfectos();
+            }, 1000);
+        }
+
+        function iniciarEfectos() {
+            crearEstrellas();
+            iniciarNieve();
+            iniciarCorazonesAleatorios();
+        }
+
+        function crearExplosionCorazones(event) {
+            clickCount++;
+            clickCountSpan.textContent = clickCount;
+
+            const x = event.clientX || window.innerWidth / 2;
+            const y = event.clientY || window.innerHeight / 2;
+
+            const numCorazones = Math.random() > 0.8 ? 15 : 8;
+            
+            for (let i = 0; i < numCorazones; i++) {
+                setTimeout(() => {
+                    if (Math.random() > 0.7) {
+                        crearPayasoVolador(x, y);
+                    } else {
+                        crearCorazonVolador(x, y);
+                    }
+                }, i * 50);
+            }
+
+            if (clickCount % 10 === 0) {
+                crearLluviaPayasos();
+                mostrarScreamer();
+            }
+        }
+
+        function crearCorazonVolador(x, y) {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = ['💕', '❤️', '💖', '💗', '💝', '💓', '💞'][Math.floor(Math.random() * 7)];
+            
+            const offsetX = (Math.random() - 0.5) * 200;
+            heart.style.left = x + offsetX + 'px';
+            heart.style.top = y + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 2 + 1.5) + 'em';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        function crearPayasoVolador(x, y) {
+            const clown = document.createElement('div');
+            clown.classList.add('floating-clown');
+            clown.innerHTML = ['🤡', '🎪', '🎭', '🎉'][Math.floor(Math.random() * 4)];
+            
+            const offsetX = (Math.random() - 0.5) * 200;
+            clown.style.left = x + offsetX + 'px';
+            clown.style.top = y + 'px';
+            clown.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            clown.style.fontSize = (Math.random() * 2 + 1.5) + 'em';
+            
+            document.body.appendChild(clown);
+            
+            setTimeout(() => clown.remove(), 6000);
+        }
+
+        function crearLluviaPayasos() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const clown = document.createElement('div');
+                    clown.classList.add('floating-clown');
+                    clown.innerHTML = '🤡';
+                    clown.style.left = Math.random() * 100 + 'vw';
+                    clown.style.top = '-50px';
+                    clown.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    clown.style.fontSize = (Math.random() * 1.5 + 1) + 'em';
+                    document.body.appendChild(clown);
+                    setTimeout(() => clown.remove(), 5000);
+                }, i * 100);
+            }
+        }
+
+        function crearEstrellas() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            const symbols = ['❄', '❅', '❆', '✨'];
+            snow.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            snow.classList.add('snowflake');
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = Math.random() * 5 + 5 + 's';
+            snow.style.opacity = Math.random() * 0.7 + 0.3;
+            snow.style.fontSize = (Math.random() * 1 + 0.8) + 'em';
+            document.body.appendChild(snow);
+            
+            setTimeout(() => snow.remove(), 10000);
+        }
+
+        function iniciarNieve() {
+            setInterval(createSnowflake, 200);
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createSnowflake, i * 100);
+            }
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = ['💕', '❤️', '💖', '💗', '💝'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'em';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        function iniciarCorazonesAleatorios() {
+            setInterval(createFloatingHeart, 800);
+        }
+
+        function mostrarScreamer() {
+            const screamer = document.createElement('div');
+            screamer.classList.add('screamer');
+            screamer.innerHTML = '🤡';
+            screamer.style.fontSize = '30em';
+            
+            document.body.appendChild(screamer);
+
+            setTimeout(() => {
+                screamer.classList.add('shaking');
+            }, 300);
+
+            setTimeout(() => {
+                screamer.style.transition = 'all 0.5s ease-out';
+                screamer.style.opacity = '0';
+                screamer.style.transform = 'translate(-50%, -50%) scale(3)';
+                setTimeout(() => screamer.remove(), 500);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
